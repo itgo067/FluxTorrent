@@ -17,6 +17,9 @@ web/dist/*
 /downloads/
 *.db
 
+# Lazycat LPK build output
+*.lpk
+
 # Editor / OS
 .DS_Store
 .idea/
