@@ -45,8 +45,9 @@ func main() {
 
 	srv := api.New(eng, store, fluxtorrent.DistFS())
 
-	// Resume keepSeed torrents so sharing survives restarts (SPEC §6.4).
-	go eng.ResumeKeepSeed(context.Background())
+	// Resume persisted disk-mode torrents so the task list and keepSeed sharing
+	// survive restarts (SPEC §6.4, §8).
+	go eng.Resume(context.Background())
 
 	cfg := store.Get()
 	addr := net.JoinHostPort(cfg.Net.ListenHost, strconv.Itoa(cfg.Net.ListenPort))

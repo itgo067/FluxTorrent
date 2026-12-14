@@ -160,17 +160,20 @@ func (e *Engine) clearKeepSeed(hash string) {
 	_ = e.store.SaveTorrent(rec)
 }
 
-// ResumeKeepSeed re-adds persisted keepSeed torrents on startup so sharing
-// continues across restarts. Their disk data is re-verified and seeded.
-func (e *Engine) ResumeKeepSeed(ctx context.Context) {
+// Resume re-adds persisted disk-mode torrents on startup so the task list (and
+// keepSeed sharing) survives restarts: their on-disk data is re-verified and
+// downloading/seeding continues where it left off. RAM-mode records hold no
+// persisted data, and records pending deletion stay retired so the janitor can
+// still collect them once their grace window elapses.
+func (e *Engine) Resume(ctx context.Context) {
 	recs, _ := e.store.Torrents()
 	for _, r := range recs {
-		if r.SeedUntilRatio <= 0 && r.SeedUntilMinutes <= 0 {
-			continue // not a keepSeed torrent
+		if r.StorageMode != "disk" || r.PendingDeleteAt != 0 {
+			continue
 		}
 		actx, cancel := context.WithTimeout(ctx, 120*time.Second)
 		if _, err := e.Add(actx, r.Link); err != nil {
-			log.Printf("resume keepSeed %s: %v", r.Hash, err)
+			log.Printf("resume %s: %v", r.Hash, err)
 		}
 		cancel()
 	}
