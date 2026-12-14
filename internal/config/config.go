@@ -106,11 +106,11 @@ type Rule struct {
 func Defaults() Settings {
 	return Settings{
 		Cache:             Cache{Mode: "ram", SizeMB: 1024, Path: "/downloads", ReadaheadMB: 64},
-		Seed:              Seed{Enabled: false, DropAfterPlayback: true, MaxRatio: 0, MaxMinutes: 0, PrivateAuto: true, PrivateMaxRatio: 1.0, PrivateMaxMinutes: 4320},
+		Seed:              Seed{Enabled: false, DropAfterPlayback: false, MaxRatio: 0, MaxMinutes: 0, PrivateAuto: true, PrivateMaxRatio: 1.0, PrivateMaxMinutes: 4320},
 		Net:               Net{ListenHost: "0.0.0.0", ListenPort: 7001, BTPort: 42069, DHT: true, MaxConns: 200, DownKbps: 0, UpKbps: 0, EncryptHeaders: false, IPv6: true, UTP: true, DisconnectTimeoutSec: 0},
 		Limits:            Limits{MaxActiveTorrents: 8},
 		Compressed:        Compressed{Reject: true},
-		Disk:              Disk{MaxGB: 0, GraceMinutes: 60, DeleteAfterSeed: true, DeleteAfterPlayback: true},
+		Disk:              Disk{MaxGB: 0, GraceMinutes: 60, DeleteAfterSeed: true, DeleteAfterPlayback: false},
 		NoPeersTimeoutSec: 60,
 		APIToken:          "",
 	}
